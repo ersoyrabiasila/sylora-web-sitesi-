@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sylora | Cildine Özel Akıllı Güzellik & Kozmetik Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Üst Bilgi Şeridi -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-items">
+        <span><i class="fa-solid fa-truck-fast"></i> 250 TL üzeri alışverişlerde ücretsiz kargo</span>
+        <span class="divider">|</span>
+        <span><i class="fa-solid fa-shield-heart"></i> %100 Orijinal Ürün Garantisi</span>
+      </div>
+      <div class="top-bar-right">
+        <button class="top-link-btn" onclick="openOrdersModal()">
+          <i class="fa-solid fa-box-open"></i> Siparişlerim (<span id="orderBadgeCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <!-- Belirgin Sylora Logosu -->
+      <a href="#" class="brand-logo" onclick="resetAllFilters()">
+        <div class="logo-emblem">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <div class="logo-text-group">
+          <span class="logo-title">Sylora</span>
+          <span class="logo-subtitle">CİLDİNLE EŞLEŞ</span>
+        </div>
+      </a>
+
+      <!-- Navigasyon Menüsü -->
+      <nav class="main-nav" id="mainNav">
+        <a href="#hero" class="nav-link active">Ana Sayfa</a>
+        <a href="#analysis-section" class="nav-link highlight-nav"><i class="fa-solid fa-wand-magic-sparkles"></i> Cilt Analizi</a>
+        <a href="#products-section" class="nav-link">Ürünler</a>
+        <a href="#compare-section" class="nav-link">Karşılaştır <span class="nav-pill" id="compareNavCount">0</span></a>
+        <a href="#footer-contact" class="nav-link">İletişim</a>
+      </nav>
+
+      <!-- Sağ Aksiyon Alanı -->
+      <div class="header-actions">
+        <!-- Küçük ve Şık Arama Kutusu -->
+        <div class="compact-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Ürün veya içerik ara..." oninput="handleSearch(this.value)" />
+        </div>
+
+        <!-- Belirgin Favoriler İkonu -->
+        <button class="icon-action-btn" onclick="openDrawer('favorites')" title="Favorilerim" aria-label="Favorilerim">
+          <i class="fa-solid fa-heart"></i>
+          <span class="action-badge" id="favCount">0</span>
+        </button>
+
+        <!-- Belirgin Sepet İkonu -->
+        <button class="icon-action-btn" onclick="openDrawer('cart')" title="Sepetim" aria-label="Sepetim">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge" id="cartCount">0</span>
+        </button>
+
+        <!-- Modern Giriş Yap Butonu -->
+        <button class="modern-login-btn" id="authBtn" onclick="handleAuthClick()">
+          <i class="fa-regular fa-user"></i>
+          <span id="authBtnText">Giriş Yap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Alanı (İkinci Görsel Tasarımı + Cilt Analizi Odağı) -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-kicker"><i class="fa-solid fa-sparkles"></i> KİŞİSELLEŞTİRİLMİŞ CİLT BİLİMİ</span>
+          <h1>Cildini Tanı,<br />Kendine En Uygununu Bul.</h1>
+          <p>
+            Sıradan kozmetik alışverişini geride bırak. 8 adımlı akıllı <strong>Sylora Cilt Analizi</strong> ile cilt tipini ve ihtiyaçlarını keşfet, sana özel formülleri tek tıkla sepetine ekle.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#analysis-section" class="btn-primary-rose">
+              Cilt Analizini Başlat <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#products-section" class="btn-outline-rose">
+              Ürünleri Keşfet <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>8 Adım</strong><span>Detaylı Analiz</span></div>
+            <div class="stat-sep"></div>
+            <div><strong>%98 Uyum</strong><span>Akıllı Eşleştirme</span></div>
+            <div class="stat-sep"></div>
+            <div><strong>Dermatolojik</strong><span>Seçkin İçerikler</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="ana sayfa.jpeg" alt="Sylora Cilt Bakımı ve Güzellik" style="display:block; height:auto; aspect-ratio:1/1; max-width:430px; margin:0 auto;" />
+            <div class="floating-skin-card">
+              <div class="fsc-icon"><i class="fa-solid fa-droplet"></i></div>
+              <div>
+                <small>Akıllı Eşleşme Aktif</small>
+                <strong>Cilt Tipine Özel Rutin</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hizmet Avantajları Şeridi -->
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-truck"></i></div>
+          <div>
+            <h4>250 TL Üzeri Ücretsiz Kargo</h4>
+            <p>Aynı gün özenli paketleme</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-shield-check"></i></div>
+          <div>
+            <h4>Güvenli Ödeme</h4>
+            <p>256-bit SSL korumalı altyapı</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div>
+            <h4>Ücretsiz Cilt Analizi</h4>
+            <p>Sana özel ürün eşleştirmesi</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-gift"></i></div>
+          <div>
+            <h4>Deneme Boyu Hediye</h4>
+            <p>Her siparişte cildine özel tester</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategorilere Göre Keşfet + Cilt Analizi Kartı (2. Görsel Yerleşimi) -->
+  <section class="categories-section">
+    <div class="container categories-layout">
+      <div class="categories-left">
+        <div class="section-header-inline">
+          <div>
+            <h2>Kategorilere Göre Keşfet</h2>
+            <p>Cildinin ihtiyacı olan tüm kategoriler tek bir yerde.</p>
+          </div>
+          <button class="btn-small-rose" onclick="filterByCategory('Tümü')">Tüm Kategoriler →</button>
+        </div>
+
+        <div class="category-circles">
+          <div class="cat-circle-card" onclick="filterByCategory('Cilt Bakımı')">
+            <div class="circle-img">
+              <img src="cilt bakımı.jpeg" alt="Cilt Bakımı" />
+            </div>
+            <span>Cilt Bakımı</span>
+          </div>
+          <div class="cat-circle-card" onclick="filterByCategory('Güneş Kremi')">
+            <div class="circle-img">
+              <img src="güneş kremi.jpeg" alt="Güneş Kremi" />
+            </div>
+            <span>Güneş Kremi</span>
+          </div>
+          <div class="cat-circle-card" onclick="filterByCategory('Makyaj')">
+            <div class="circle-img">
+              <img src="makyaj.jpeg" alt="Makyaj" />
+            </div>
+            <span>Makyaj</span>
+          </div>
+          <div class="cat-circle-card" onclick="filterByCategory('Saç Bakımı')">
+            <div class="circle-img">
+              <img src="saç bakımı.jpeg" alt="Saç Bakımı" />
+            </div>
+            <span>Saç Bakımı</span>
+          </div>
+          <div class="cat-circle-card" onclick="filterByCategory('Parfüm')">
+            <div class="circle-img">
+              <img src="parfüm.jpeg" alt="Parfüm" />
+            </div>
+            <span>Parfüm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağdaki Öne Çıkan Cilt Analizi Kartı -->
+      <aside class="analysis-promo-card">
+        <span class="sparkle-badge">✦ ÖNE ÇIKAN ÖZELLİK</span>
+        <h3>Cilt Analizini Yap</h3>
+        <p>Sadece birkaç soruyla cilt tipini öğren, cildinle %100 uyumlu ürün önerilerini anında al!</p>
+        <a href="#analysis-section" class="btn-primary-rose full-btn">Analiz Yap →</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ANA ÖZELLİK: 8 SORULUK AKILLI CİLT ANALİZİ -->
+  <section class="skin-analysis-section" id="analysis-section">
+    <div class="container">
+      <div class="analysis-wrapper">
+        <div class="analysis-header">
+          <span class="analysis-pill"><i class="fa-solid fa-microscope"></i> SYLORA SMART SKIN LAB</span>
+          <h2>Cildini Daha Yakından Tanı</h2>
+          <p>Birkaç kısa soruyu yanıtla; gözenek yapından nem dengene kadar analiz edip sana özel ürünleri listeleyelim.</p>
+        </div>
+
+        <!-- Quiz Alanı -->
+        <div id="quizContainer" class="quiz-box">
+          <div class="quiz-progress-top">
+            <span id="quizStepText">Soru 1 / 8</span>
+            <span id="quizPercentText">%12 Tamamlandı</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressBar" style="width: 12.5%"></div>
+          </div>
+
+          <h3 class="quiz-question" id="quizQuestion">Soru yükleniyor...</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="quiz-controls">
+            <button class="btn-outline-rose" id="prevQuestionBtn" onclick="prevQuestion()" disabled>
+              ← Önceki
+            </button>
+            <button class="btn-primary-rose" id="nextQuestionBtn" onclick="nextQuestion()">
+              Sonraki →
+            </button>
+          </div>
+        </div>
+
+        <!-- Analiz Sonuç Alanı -->
+        <div id="analysisResultContainer" class="analysis-result-box hidden">
+          <div class="result-top-banner">
+            <div>
+              <span class="result-badge"><i class="fa-solid fa-circle-check"></i> Cilt Analizin Tamamlandı!</span>
+              <h3 id="detectedSkinTitle">Tespit Edilen Cilt Tipin: Karma Cilt</h3>
+              <p id="detectedSkinDesc">T bölgen yağlanmaya meyilliyken yanakların neme ihtiyaç duyuyor. Gözenek tıkamayan su bazlı ürünler senin için ideal.</p>
+            </div>
+            <div class="result-actions">
+              <button class="btn-primary-rose" onclick="applySkinFilterToCatalog()">
+                Tüm Uygun Ürünleri Katalogda Gör
+              </button>
+              <button class="btn-outline-rose" onclick="restartQuiz()">
+                <i class="fa-solid fa-rotate-right"></i> Testi Tekrarla
+              </button>
+            </div>
+          </div>
+
+          <h4 class="recommended-heading">Cildinle En Yüksek Uyumlu Önerilen Ürünler</h4>
+          <div class="products-grid" id="recommendedProductsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürün Kataloğu & Filtreleme -->
+  <section class="catalog-section" id="products-section">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <h2>Cildine Uygun Ürünleri Keşfet</h2>
+          <p id="activeFilterSummary">Tüm ürünler listeleniyor</p>
+        </div>
+
+        <div class="filter-controls">
+          <!-- Cilt Tipi Filtresi -->
+          <select id="skinTypeFilter" class="sylora-select" onchange="applyFilters()">
+            <option value="Tümü">Tüm Cilt Tipleri</option>
+            <option value="Yağlı">Yağlı Cilt</option>
+            <option value="Kuru">Kuru Cilt</option>
+            <option value="Karma">Karma Cilt</option>
+            <option value="Hassas">Hassas Cilt</option>
+            <option value="Normal">Normal Cilt</option>
+          </select>
+
+          <!-- Sıralama -->
+          <select id="sortSelect" class="sylora-select" onchange="applyFilters()">
+            <option value="featured">Önerilen Sıralama</option>
+            <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+            <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            <option value="rating">En Yüksek Puan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kategori Sekmeleri -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" onclick="filterByCategory('Tümü')">Tümü</button>
+        <button class="cat-tab" onclick="filterByCategory('Cilt Bakımı')">Cilt Bakımı</button>
+        <button class="cat-tab" onclick="filterByCategory('Güneş Kremi')">Güneş Kremi</button>
+        <button class="cat-tab" onclick="filterByCategory('Makyaj')">Makyaj</button>
+        <button class="cat-tab" onclick="filterByCategory('Saç Bakımı')">Saç Bakımı</button>
+        <button class="cat-tab" onclick="filterByCategory('Parfüm')">Parfüm</button>
+      </div>
+
+      <!-- Ürün Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Ürün Karşılaştırma Bölümü (Videodaki Özelliğin Geliştirilmiş Hali) -->
+  <section class="compare-section" id="compare-section">
+    <div class="container">
+      <div class="compare-box">
+        <div class="compare-header">
+          <div>
+            <span class="analysis-pill"><i class="fa-solid fa-scale-balanced"></i> AKILLI KARŞILAŞTIRMA</span>
+            <h2>Ürün Karşılaştırma Tablosu</h2>
+            <p>İçerikleri, uygun cilt tiplerini ve fiyatları yan yana kıyaslayarak en doğru kararı ver.</p>
+          </div>
+          <div class="compare-selector-group">
+            <select id="compareProductSelect" class="sylora-select" onchange="addCompareFromSelect(this.value)">
+              <option value="">+ Karşılaştırmak için ürün seç...</option>
+            </select>
+            <button class="btn-outline-rose" onclick="clearCompareList()">Listeyi Temizle</button>
+          </div>
+        </div>
+
+        <div id="compareTableWrapper" class="compare-table-wrapper"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & İletişim -->
+  <footer class="main-footer" id="footer-contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+         <div class="logo-emblem">
+  <img src="logo.jpeg" alt="Sylora Logo">
+</div>
+          <div class="logo-text-group">
+            <span class="logo-title">Sylora</span>
+            <span class="logo-subtitle">CİLDİNLE EŞLEŞ</span>
+          </div>
+        </div>
+        <p>
+          Sylora; sıradan bir kozmetik mağazası değil, yapay zeka destekli cilt analizi ile cildinin biyolojik ihtiyaçlarına en uygun ürünleri eşleştiren yeni nesil güzellik platformudur.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hızlı Erişim</h4>
+        <ul>
+          <li><a href="#analysis-section">Cilt Analizi Yap</a></li>
+          <li><a href="#products-section">Tüm Ürünler</a></li>
+          <li><a href="#compare-section">Ürün Karşılaştır</a></li>
+          <li><a href="#" onclick="openOrdersModal(); return false;">Siparişlerim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategoriler</h4>
+        <ul>
+          <li><a href="#products-section" onclick="filterByCategory('Cilt Bakımı')">Cilt Bakımı & Serumlar</a></li>
+          <li><a href="#products-section" onclick="filterByCategory('Güneş Kremi')">Güneş Koruyucular</a></li>
+          <li><a href="#products-section" onclick="filterByCategory('Makyaj')">Cilt Dostu Makyaj</a></li>
+          <li><a href="#products-section" onclick="filterByCategory('Saç Bakımı')">Saç & Vücut Bakımı</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>İletişim</h4>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-envelope"></i> <strong>E-Posta:</strong> zzzzzzzzz</li>
+          <li><i class="fa-solid fa-phone"></i> <strong>Destek Hattı:</strong> 0850 000 00 00</li>
+          <li><i class="fa-solid fa-location-dot"></i> <strong>Merkez:</strong> İstanbul, Türkiye</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sylora Kozmetik ve Cilt Teknolojileri. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- SAĞ ÇEKMECE: SEPET VE FAVORİLER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" id="tabCartBtn" onclick="switchDrawerTab('cart')">
+          Sepetim (<span id="drawerCartCount">0</span>)
+        </button>
+        <button class="drawer-tab" id="tabFavBtn" onclick="switchDrawerTab('favorites')">
+          Favorilerim (<span id="drawerFavCount">0</span>)
+        </button>
+      </div>
+      <button class="close-modal-btn" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="cart-summary-row">
+        <span>Ara Toplam</span>
+        <strong id="cartSubtotal">0 TL</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Kargo</span>
+        <strong id="cartShipping">Ücretsiz</strong>
+      </div>
+      <div class="cart-total-row">
+        <span>Genel Toplam</span>
+        <strong id="cartTotal">0 TL</strong>
+      </div>
+      <button class="btn-primary-rose full-btn" onclick="openCheckoutModal()">
+        Ödemeye Geç <i class="fa-solid fa-lock"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ÖDEME MODALI -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card checkout-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-credit-card"></i> Güvenli Ödeme ve Sipariş Tamamlama</h3>
+        <button class="close-modal-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="checkout-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ad Soyad</label>
+            <input type="text" id="checkoutName" required placeholder="Örn: Sıla Ersoy" />
+          </div>
+          <div class="form-group">
+            <label>Telefon Numarası</label>
+            <input type="tel" id="checkoutPhone" required placeholder="05XX XXX XX XX" />
+          </div>
+          <div class="form-group full-width">
+            <label>Teslimat Adresi</label>
+            <textarea id="checkoutAddress" rows="2" required placeholder="Mahalle, sokak, bina no, ilçe / il..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Kart Üzerindeki İsim</label>
+            <input type="text" id="cardHolder" required placeholder="AD SOYAD" />
+          </div>
+          <div class="form-group">
+            <label>Kart Numarası</label>
+            <input type="text" id="cardNumber" maxlength="19" required placeholder="4543 •••• •••• 1234" />
+          </div>
+          <div class="form-row-split">
+            <div class="form-group">
+              <label>Son Kullanma</label>
+              <input type="text" id="cardExpiry" maxlength="5" required placeholder="09/29" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cardCvv" maxlength="3" required placeholder="123" />
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-order-box">
+          <span>Ödenecek Tutar:</span>
+          <strong id="checkoutFinalAmount">0 TL</strong>
+        </div>
+
+        <button type="submit" class="btn-primary-rose full-btn">
+          Siparişi Onayla ve Ödemeyi Tamamla ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SİPARİŞLERİM MODALI -->
+  <div class="modal-backdrop" id="ordersModal">
+    <div class="modal-card orders-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-box-open"></i> Siparişlerim</h3>
+        <button class="close-modal-btn" onclick="closeOrdersModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="ordersListContainer" class="orders-list-body"></div>
+    </div>
+  </div>
+
+  <!-- GİRİŞ YAP / KAYIT OL MODALI -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card auth-modal-card">
+      <div class="modal-header">
+        <h3>Sylora Hesabına Giriş Yap</h3>
+        <button class="close-modal-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="submitLogin(event)" class="auth-form">
+        <p class="auth-sub">Cilt analiz sonuçlarını, favorilerini ve siparişlerini kaydetmek için giriş yap.</p>
+        <div class="form-group">
+          <label>Adınız</label>
+          <input type="text" id="loginName" required placeholder="Adınız Soyadınız" />
+        </div>
+        <div class="form-group">
+          <label>E-Posta Adresi</label>
+          <input type="email" id="loginEmail" required placeholder="ornek@sylora.com" />
+        </div>
+        <div class="form-group">
+          <label>Şifre</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-primary-rose full-btn">Giriş Yap</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÜRÜN DETAY MODALI -->
+  <div class="modal-backdrop" id="productDetailModal">
+    <div class="modal-card detail-modal-card" id="productDetailContent"></div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
