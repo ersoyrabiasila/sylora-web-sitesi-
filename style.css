@@ -1514,3 +1514,71 @@ h1, h2, h3, .logo-title {
   object-fit: cover;
   display: block;
 }
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero-image-frame {
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    padding: 12px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .logo-title {
+    font-size: 1.7rem;
+  }
+
+  .logo-subtitle {
+    font-size: 0.58rem;
+    letter-spacing: 1.4px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .compact-search,
+  .compact-search:focus-within {
+    flex: 1 1 100%;
+    width: 100%;
+    order: 4;
+  }
+
+  .modern-login-btn {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .icon-action-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .hero-image-frame img {
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    max-width: 100% !important;
+  }
+
+  .floating-skin-card {
+    position: static;
+    margin-top: 12px;
+  }
+}
