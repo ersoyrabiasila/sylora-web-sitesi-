@@ -489,17 +489,18 @@
   </div>
 
   <!-- GİRİŞ YAP / KAYIT OL MODALI -->
-  <div class="modal-backdrop" id="authModal">
+
+    <div class="modal-backdrop" id="authModal">
     <div class="modal-card auth-modal-card">
       <div class="modal-header">
-        <h3>Sylora Hesabına Giriş Yap</h3>
+        <h3 id="authTitle">Sylora Hesabına Giriş Yap</h3>
         <button class="close-modal-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitLogin(event)" class="auth-form">
         <p class="auth-sub">Cilt analiz sonuçlarını, favorilerini ve siparişlerini kaydetmek için giriş yap.</p>
-        <div class="form-group">
+        <div class="form-group" id="loginNameGroup" style="display:none">
           <label>Adınız</label>
-          <input type="text" id="loginName" required placeholder="Adınız Soyadınız" />
+          <input type="text" id="loginName" placeholder="Adınız Soyadınız" />
         </div>
         <div class="form-group">
           <label>E-Posta Adresi</label>
@@ -509,7 +510,10 @@
           <label>Şifre</label>
           <input type="password" id="loginPassword" required placeholder="••••••••" />
         </div>
-        <button type="submit" class="btn-primary-rose full-btn">Giriş Yap</button>
+        <button type="submit" class="btn-primary-rose full-btn" id="authSubmitBtn">Giriş Yap</button>
+        <p style="text-align:center; margin-top:12px; font-size:0.88rem;">
+          <a href="#" id="authToggleLink" onclick="toggleAuthMode(); return false;" style="color:var(--dusty-rose-dark); font-weight:600;">Hesabın yok mu? Kayıt ol</a>
+        </p>
       </form>
     </div>
   </div>
@@ -522,6 +526,7 @@
   <!-- Bildirim Toast -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
