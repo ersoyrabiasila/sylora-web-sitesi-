@@ -849,16 +849,41 @@ function closeOrdersModal() {
 // ==========================================
 // 5. GİRİŞ YAP / HESAP YÖNETİMİ
 // ==========================================
-function handleAuthClick() {
-  if (state.user) {
-    if (confirm(`${state.user.name} hesabından çıkış yapmak istiyor musun?`)) {
-      state.user = null;
-      saveState();
-      updateAuthUI();
-      showToast("Çıkış yapıldı");
-    }
-  } else {
+
+const db = window.supabase.createClient(
+  "https://yotezrumqfllntmizpgu.supabase.co",   // kendi Project URL'n
+  "sb_publishable_uftAVjpP3tFgUa9VmzhFIA_JihcsRek"           // kendi publishable anahtarın
+);
+let kayitModu = false;
+
+db.auth.onAuthStateChange((event, session) => {
+  const u = session?.user;
+  state.user = u
+    ? {
+        name: u.user_metadata?.full_name || u.user_metadata?.name || u.email.split("@")[0],
+        email: u.email
+      }
+    : null;
+  saveState();
+  updateAuthUI();
+});
+
+async function googleIleGiris() {
+  const { error } = await db.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin }
+  });
+  if (error) showToast(error.message);
+}
+
+async function handleAuthClick() {
+  if (!state.user) {
     document.getElementById("authModal").classList.add("open");
+    return;
+  }
+  if (confirm(`${state.user.name} hesabından çıkış yapmak istiyor musun?`)) {
+    await db.auth.signOut();
+    showToast("Çıkış yapıldı");
   }
 }
 
@@ -866,15 +891,35 @@ function closeAuthModal() {
   document.getElementById("authModal").classList.remove("open");
 }
 
-function submitLogin(e) {
+function toggleAuthMode() {
+  kayitModu = !kayitModu;
+  document.getElementById("loginNameGroup").style.display = kayitModu ? "block" : "none";
+  document.getElementById("loginName").required = kayitModu;
+  document.getElementById("authTitle").textContent = kayitModu ? "Sylora Hesabı Oluştur" : "Sylora Hesabına Giriş Yap";
+  document.getElementById("authSubmitBtn").textContent = kayitModu ? "Kayıt Ol" : "Giriş Yap";
+  document.getElementById("authToggleLink").textContent = kayitModu ? "Hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol";
+}
+
+async function submitLogin(e) {
   e.preventDefault();
   const name = document.getElementById("loginName").value.trim();
   const email = document.getElementById("loginEmail").value.trim();
-  state.user = { name, email };
-  saveState();
-  updateAuthUI();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = kayitModu
+    ? await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name }, emailRedirectTo: window.location.origin }
+      })
+    : await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    showToast(error.message);
+    return;
+  }
   closeAuthModal();
-  showToast(`Hoş geldin, ${name}! 🌸`);
+  showToast(data.session ? "Hoş geldin! 🌸" : "E-postana gelen onay bağlantısına tıkla");
 }
 
 function updateAuthUI() {
