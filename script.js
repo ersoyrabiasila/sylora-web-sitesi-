@@ -9,7 +9,7 @@ const productsData = [
     rating: 4.9,
     ingredients: "%10 Niacinamide, %1 Çinko PCA, Hyaluronik Asit",
     benefit: "Gözenek görünümünü sıkılaştırır, T bölgesindeki sebumu dengeler.",
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Hydra-Barrier Niacinamide Serum.jpeg"
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const productsData = [
     rating: 4.9,
     ingredients: "3'lü Seramid Kompleksi, Gül Suyu Özü, Skualen",
     benefit: "Cilt bariyerini onarır, kuruluk ve gerginlik hissini anında yatıştırır.",
-    image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Rose-Ceramide Yoğun Nem Kremi.jpeg"
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const productsData = [
     rating: 4.8,
     ingredients: "Yeni Nesil UV Filtreler, Yeşil Çay, Silika",
     benefit: "Beyaz iz ve parlama bırakmadan yüksek güneş koruması sağlar.",
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Matte Defense SPF 50+ Güneş Kremi.jpeg"
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const productsData = [
     rating: 4.7,
     ingredients: "Centella Asiatica, Panthenol B5, Allantoin",
     benefit: "Kızarıklık eğilimli hassas ciltleri nazikçe sakinleştirir ve nemlendirir.",
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Cica Calm Yatıştırıcı Tonik.jpeg"
   },
   {
     id: 5,
@@ -53,7 +53,7 @@ const productsData = [
     rating: 4.8,
     ingredients: "Hyaluronik Asit, E Vitamini, Mineral Pigmentler",
     benefit: "Gözenekleri tıkamadan cilde doğal, sağlıklı ve saten bitişli kapatıcılık verir.",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Velvet Dew Nemlendirici Fondöten.jpeg"
   },
   {
     id: 6,
@@ -75,7 +75,7 @@ const productsData = [
     rating: 5.0,
     ingredients: "Isparta Gülü, Beyaz Şakayık, Pudramsı Misk",
     benefit: "Gün boyu kalıcı, zarif pudra pembe çiçeksi imza koku.",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Eau de Rose & Peony Parfüm 50ml.jpeg"
   },
   {
     id: 8,
@@ -86,7 +86,7 @@ const productsData = [
     rating: 4.9,
     ingredients: "5 Moleküllü Hyaluronik Asit, Aloe Vera, B3 Vitamini",
     benefit: "Yağsız jel dokusuyla cilde ağırlık yapmadan 48 saat su deposu desteği sunar.",
-    image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Hydra-Cloud Su Bazlı Jel Krem.jpeg"
   },
   {
     id: 9,
@@ -97,7 +97,7 @@ const productsData = [
     rating: 4.8,
     ingredients: "Geniş Spektrumlu UV Filtreler, Niacinamide, E Vitamini",
     benefit: "Hafif akışkan dokusuyla hızla emilir, günlük güneş koruması sağlar.",
-    image: "https://images.unsplash.com/photo-1594527964562-32ed6eb11709?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Invisible Fluid SPF 50 Güneş Kremi.jpeg"
   },
   {
     id: 10,
@@ -108,7 +108,7 @@ const productsData = [
     rating: 4.7,
     ingredients: "Çinko Oksit, Panthenol, Aloe Vera",
     benefit: "Hassas cildi yatıştırırken mineral filtrelerle korur.",
-    image: "https://images.unsplash.com/photo-1623676714504-edd78728155e?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Mineral Calm SPF 30 Güneş Losyonu.jpeg"
   },
   {
     id: 11,
@@ -119,7 +119,7 @@ const productsData = [
     rating: 4.8,
     ingredients: "Jojoba Yağı, E Vitamini, Mineral Pigmentler",
     benefit: "Dudakları kurutmadan yoğun renkli, kadifemsi mat bitiş sunar.",
-    image: "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Matte Kiss Kadife Ruj.jpeg"
   },
   {
     id: 12,
@@ -130,7 +130,7 @@ const productsData = [
     rating: 4.9,
     ingredients: "Shea Yağı, Kakao Yağı, E Vitamini",
     benefit: "Günlükten geceye beş farklı tonla nemli ve canlı dudaklar.",
-    image: "https://images.unsplash.com/photo-1571646034647-52e6ea84b28c?auto=format&fit=crop&w=600&q=80"
+    image: "Sylora Color Muse 5'li Ruj Seti.jpeg"
   },
   {
     id: 13,

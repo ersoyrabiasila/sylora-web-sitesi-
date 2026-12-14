@@ -1582,3 +1582,4 @@ html, body {
     margin-top: 12px;
   }
 }
+.product-title { min-height: 3.2em; }
