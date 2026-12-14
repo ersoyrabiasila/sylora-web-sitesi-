@@ -1583,3 +1583,7 @@ html, body {
   }
 }
 .product-title { min-height: 3.2em; }
+.product-img-wrap .card-fav-btn,
+.product-img-wrap .skin-tag-badge {
+  z-index: 5;
+}
