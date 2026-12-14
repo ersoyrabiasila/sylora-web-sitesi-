@@ -1022,3 +1022,60 @@ async function siparisleriYukle() {
 }
 
 db.auth.onAuthStateChange(() => setTimeout(siparisleriYukle, 0));
+// ==========================================
+// 8. SEPET VE FAVORİLERİ SUPABASE'E KAYDET
+// ==========================================
+var yuklenenKullanici = null;
+var kayitSirasi = Promise.resolve();
+
+function saveState() {
+  localStorage.setItem("sylora_cart", JSON.stringify(state.cart));
+  localStorage.setItem("sylora_favs", JSON.stringify(state.favorites));
+  localStorage.setItem("sylora_compare", JSON.stringify(state.compareIds));
+  localStorage.setItem("sylora_orders", JSON.stringify(state.orders));
+  localStorage.setItem("sylora_user", JSON.stringify(state.user));
+
+  if (!yuklenenKullanici) return;
+  const satir = JSON.parse(JSON.stringify({
+    user_id: yuklenenKullanici,
+    cart: state.cart,
+    favorites: state.favorites
+  }));
+  kayitSirasi = kayitSirasi.then(async () => {
+    const { error } = await db.from("user_state").upsert(satir);
+    if (error) console.error(error.message);
+  });
+}
+
+function ekraniYenile() {
+  updateBadges();
+  renderProducts();
+  renderDrawerContent();
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  setTimeout(async () => {
+    if (event === "SIGNED_OUT") {
+      yuklenenKullanici = null;
+      state.cart = [];
+      state.favorites = [];
+      saveState();
+      ekraniYenile();
+      return;
+    }
+
+    const id = session?.user.id;
+    if (!id || id === yuklenenKullanici) return;
+
+    const { data, error } = await db.from("user_state").select("cart, favorites").maybeSingle();
+    if (error) return console.error(error.message);
+
+    yuklenenKullanici = id;
+    if (data) {
+      state.cart = data.cart;
+      state.favorites = data.favorites;
+    }
+    saveState();
+    ekraniYenile();
+  }, 0);
+});
