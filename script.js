@@ -954,3 +954,71 @@ function openProductDetail(id) {
 function closeProductDetail() {
   document.getElementById("productDetailModal").classList.remove("open");
 }
+// ==========================================
+// 7. SİPARİŞLERİ SUPABASE'E KAYDET
+// ==========================================
+async function submitOrder(e) {
+  e.preventDefault();
+  const form = e.target;
+
+  if (!state.user) {
+    closeCheckoutModal();
+    handleAuthClick();
+    showToast("Sipariş için önce giriş yap");
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  const newOrder = {
+    orderNo: "SYL-" + Math.floor(100000 + Math.random() * 900000),
+    date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }),
+    customer: document.getElementById("checkoutName").value,
+    address: document.getElementById("checkoutAddress").value,
+    total: document.getElementById("checkoutFinalAmount").textContent,
+    status: "Sipariş Alındı & Hazırlanıyor",
+    items: state.cart.map((c) => {
+      const prod = productsData.find((p) => p.id === c.id);
+      return { name: prod.name, qty: c.qty, price: prod.price };
+    })
+  };
+
+  const { error } = await db.from("orders").insert({ data: newOrder });
+  button.disabled = false;
+
+  if (error) {
+    showToast("Sipariş kaydedilemedi: " + error.message);
+    return;
+  }
+
+  state.orders.unshift(newOrder);
+  state.cart = [];
+  saveState();
+  updateBadges();
+  renderDrawerContent();
+  closeCheckoutModal();
+  form.reset();
+  showToast(`Siparişin onaylandı! (${newOrder.orderNo}) 🎉`);
+  openOrdersModal();
+}
+
+async function siparisleriYukle() {
+  const { data: { session } } = await db.auth.getSession();
+
+  if (!session) {
+    state.orders = [];
+  } else {
+    const { data, error } = await db
+      .from("orders")
+      .select("data")
+      .order("created_at", { ascending: false });
+    if (error) return;
+    state.orders = data.map((row) => row.data);
+  }
+
+  saveState();
+  updateBadges();
+}
+
+db.auth.onAuthStateChange(() => setTimeout(siparisleriYukle, 0));
