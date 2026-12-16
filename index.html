@@ -510,6 +510,9 @@
           <label>Şifre</label>
           <input type="password" id="loginPassword" required placeholder="••••••••" />
         </div>
+                <p id="forgotWrap" style="text-align:right; margin:-4px 0 12px; font-size:0.85rem;">
+          <a href="#" onclick="sifremiUnuttum(); return false;" style="color:var(--dusty-rose-dark); font-weight:600;">Şifremi unuttum</a>
+        </p>
         <button type="submit" class="btn-primary-rose full-btn" id="authSubmitBtn">Giriş Yap</button>
         <button type="button" class="btn-outline-rose full-btn" onclick="googleIleGiris()" style="margin-top:10px; justify-content:center;">
   <i class="fa-brands fa-google"></i> Google ile Giriş Yap
@@ -520,7 +523,19 @@
       </form>
     </div>
   </div>
-
+  <!-- YENİ ŞİFRE MODALI -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card auth-modal-card">
+      <div class="modal-header"><h3>Yeni Şifre Belirle</h3></div>
+      <form onsubmit="yeniSifreKaydet(event)" class="auth-form">
+        <div class="form-group">
+          <label>Yeni Şifre</label>
+          <input type="password" id="newPassword" minlength="6" required placeholder="En az 6 karakter" />
+        </div>
+        <button type="submit" class="btn-primary-rose full-btn">Şifreyi Kaydet</button>
+      </form>
+    </div>
+  </div>
   <!-- ÜRÜN DETAY MODALI -->
   <div class="modal-backdrop" id="productDetailModal">
     <div class="modal-card detail-modal-card" id="productDetailContent"></div>
