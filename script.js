@@ -857,6 +857,7 @@ const db = window.supabase.createClient(
 let kayitModu = false;
 
 db.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") document.getElementById("resetModal").classList.add("open");
   const u = session?.user;
   state.user = u
     ? {
@@ -893,6 +894,7 @@ function closeAuthModal() {
 
 function toggleAuthMode() {
   kayitModu = !kayitModu;
+  document.getElementById("forgotWrap").style.display = kayitModu ? "none" : "block";
   document.getElementById("loginNameGroup").style.display = kayitModu ? "block" : "none";
   document.getElementById("loginName").required = kayitModu;
   document.getElementById("authTitle").textContent = kayitModu ? "Sylora Hesabı Oluştur" : "Sylora Hesabına Giriş Yap";
@@ -915,7 +917,7 @@ async function submitLogin(e) {
     : await db.auth.signInWithPassword({ email, password });
 
   if (error) {
-    showToast(error.message);
+    showToast(hataCevir(error.message));
     return;
   }
   closeAuthModal();
@@ -1079,3 +1081,28 @@ db.auth.onAuthStateChange((event, session) => {
     ekraniYenile();
   }, 0);
 });
+function hataCevir(msg) {
+  const map = {
+    "Invalid login credentials": "E-posta veya şifre hatalı",
+    "Email not confirmed": "E-posta adresin henüz doğrulanmadı",
+    "User already registered": "Bu e-posta ile zaten bir hesap var",
+    "Signups not allowed for this instance": "Kayıtlar şu an kapalı"
+  };
+  if (msg.includes("at least 6")) return "Şifre en az 6 karakter olmalı";
+  return map[msg] || msg;
+}
+
+async function sifremiUnuttum() {
+  const email = document.getElementById("loginEmail").value.trim();
+  if (!email) { showToast("Önce e-posta adresini yaz"); return; }
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+  showToast(error ? hataCevir(error.message) : "Şifre sıfırlama bağlantısı e-postana gönderildi");
+}
+
+async function yeniSifreKaydet(e) {
+  e.preventDefault();
+  const { error } = await db.auth.updateUser({ password: document.getElementById("newPassword").value });
+  if (error) { showToast(hataCevir(error.message)); return; }
+  document.getElementById("resetModal").classList.remove("open");
+  showToast("Şifren güncellendi 🌸");
+}
